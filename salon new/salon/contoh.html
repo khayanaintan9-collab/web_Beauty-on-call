@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Web Pemrograman 1 - Beauty On Call Studio</title>
+    <!-- Menggunakan Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & RESET (CUSTOM CSS)
+           ========================================= */
+        :root {
+            /* Warna Tema Salon (Pink Rose & Gold) */
+            --primary-color: #d63384; 
+            --secondary-color: #6c757d;
+            --success-color: #198754;
+            --danger-color: #dc3545;
+            --light-bg: #fff0f6; /* Latar belakang pink muda sangat muda */
+            --dark-bg: #ffffff;
+            --text-color: #333333;
+            --text-light: #ffffff;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --border-radius: 12px;
+            --shadow: 0 5px 15px rgba(214, 51, 132, 0.15);
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --primary-color: #ff85c1;
+            --light-bg: #121212;
+            --dark-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-light: #f8f9fa;
+            --shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           2. CSS FRAMEWORK UTILITIES (GRID SYSTEM)
+           ========================================= */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .row { display: flex; flex-wrap: wrap; margin: -10px; }
+        .col { flex: 1; padding: 10px; }
+        .col-md-3 { flex: 0 0 25%; padding: 10px; }
+        .col-md-4 { flex: 0 0 33.333%; padding: 10px; }
+        .col-md-6 { flex: 0 0 50%; padding: 10px; }
+        .col-md-8 { flex: 0 0 66.666%; padding: 10px; }
+        .col-md-12 { flex: 0 0 100%; padding: 10px; }
+        
+        @media (max-width: 768px) {
+            .col-md-3, .col-md-4, .col-md-6, .col-md-8 { flex: 0 0 100%; }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px; /* Rounded pill button */
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 10px rgba(0,0,0,0.15); }
+        .btn-danger { background-color: var(--danger-color); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
+        body.dark-mode .btn-outline { color: var(--primary-color); border-color: var(--primary-color); }
+
+        .card {
+            background-color: var(--dark-bg);
+            border: none; /* Modern look */
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card-img { width: 100%; height: 250px; object-fit: cover; }
+        .card-body { padding: 25px; text-align: center; }
+        .card-title { margin-bottom: 10px; font-size: 1.4rem; color: var(--primary-color); }
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+        .text-center { text-align: center; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+
+        /* =========================================
+           3. COMPONENT STYLING
+           ========================================= */
+        /* Header & Nav */
+        header {
+            background-color: var(--dark-bg);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-bottom: 2px solid var(--light-bg);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: bold; 
+            font-family: 'serif'; /* Elegan */
+            color: var(--primary-color);
+        }
+        .logo span { color: var(--text-color); }
+        
+        .nav-menu { list-style: none; display: flex; gap: 20px; }
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background-color: var(--primary-color);
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-color); }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-bg);
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .nav-menu.active { display: flex; }
+            .menu-toggle { display: block; }
+        }
+
+        /* Main Content Structure */
+        main { flex: 1; padding: 40px 0; }
+        
+        /* Page Visibility Control */
+        .page-section { display: none; animation: fadeIn 0.5s; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://picsum.photos/seed/saloninterior/1200/600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        
+        /* Image Slider */
+        .slider-container {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .slide.active { opacity: 1; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* FAQ Accordion */
+        .accordion-item {
+            background-color: var(--dark-bg);
+            border: 1px solid #eee;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--dark-bg);
+            font-weight: 600;
+        }
+        .accordion-body {
+            padding: 20px;
+            display: none;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+        }
+        .accordion-item.active .accordion-body { display: block; }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: auto;
+            border-top: 1px solid #eee;
+        }
+        .social-icons a { 
+            color: var(--primary-color); 
+            margin: 0 15px; 
+            font-size: 1.5rem; 
+            transition: 0.3s;
+        }
+        .social-icons a:hover { transform: scale(1.2); }
+
+        /* Custom Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: var(--dark-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            color: var(--text-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigasi -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">Beauty<span>Salon</span></div>
+            
+            <!-- Dark Mode Toggle -->
+            <button id="theme-toggle" class="btn btn-outline" style="margin-right: 15px; border-radius: 50%; width: 40px; height: 40px; padding: 0; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <div class="menu-toggle" id="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+            
+            <nav>
+                <ul class="nav-menu" id="nav-list">
+                    <li><a href="#" class="nav-link active" data-target="index">Home</a></li>
+                    <li><a href="#" class="nav-link" data-target="tentang">Tentang</a></li>
+                    <li><a href="#" class="nav-link" data-target="pelayanan">Layanan</a></li>
+                    <li><a href="#" class="nav-link" data-target="galeri">Galeri</a></li>
+                    <li><a href="#" class="nav-link" data-target="booking">Booking</a></li>
+                    <li><a href="#" class="nav-link" data-target="katalog">Produk</a></li>
+                    <li><a href="#" class="nav-link" data-target="promo">Promo</a></li>
+                    <li><a href="#" class="nav-link" data-target="testimoni">Testimoni</a></li>
+                    <li><a href="#" class="nav-link" data-target="kontak">Kontak</a></li>
+                    <li><a href="#" class="nav-link" data-target="faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- HALAMAN 1: INDEX (HOME) -->
+        <section id="index" class="page-section active">
+            <div class="hero">
+                <h1>True Beauty Begins Here</h1>
+                <p>Rasakan pengalaman kecantikan premium dengan stylist profesional.</p>
+                <a href="#" class="btn mt-3" data-target="booking" onclick="navigateTo('booking')">Booking Sekarang</a>
+            </div>
+            
+            <div class="row text-center">
+                <div class="col-md-4 mb-3">
+                    <i class="fas fa-cut fa-3x" style="color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h3>Potongan Modern</h3>
+                    <p>Tren rambut terkini sesuai bentuk wajah Anda.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <i class="fas fa-palette fa-3x" style="color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h3>Pewarnaan Artistik</h3>
+                    <p>Warna vibrant danHighlight natural dengan produk aman.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <i class="fas fa-spa fa-3x" style="color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h3>Hair Treatment</h3>
+                    <p>Perawatan smoothing, keratin, dan creambath spa.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: TENTANG (ABOUT) -->
+        <section id="tentang" class="page-section">
+            <h2 class="text-center mb-3">Tentang Beauty On Call Studio</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <img src="https://picsum.photos/seed/stylist/600/400" alt="Stylist Kami" style="width:100%; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                </div>
+                <div class="col-md-6">
+                    <h3 style="color: var(--primary-color);">Dedikasi untuk Kecantikan Anda</h3>
+                    <p class="mt-3">Beauty On Call Studio didirikan pada tahun 2025 dengan satu misi: membuat setiap pelanggan merasa percaya diri dengan penampilan terbaik mereka.</p>
+                    <p>Tim kami terdiri dari stylist bersertifikat internasional yang selalu mengikuti perkembangan tren dunia kecantikan global.</p>
+                    <p>Kami hanya menggunakan produk premium yang bebas dari bahan kimia berbahaya.</p>
+                    <div class="mt-3">
+                        <i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i>
+                        <span class="text-muted"> (500+ Reviews)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: PELAYANAN (SERVICE) -->
+        <section id="pelayanan" class="page-section">
+            <h2 class="text-center mb-3">Menu Layanan Kami</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://picsum.photos/seed/haircut/400/250" class="card-img" alt="Haircut">
+                        <div class="card-body">
+                            <h3 class="card-title">Haircut & Styling</h3>
+                            <p>Potongan presisi, blow, curling, dan straighting.</p>
+                            <p style="font-weight: bold; font-size: 1.2rem;">Mulai Rp 75.000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://picsum.photos/seed/haircolor/400/250" class="card-img" alt="Coloring">
+                        <div class="card-body">
+                            <h3 class="card-title">Coloring & Highlights</h3>
+                            <p>Pewarnaan full, balayage, ombre, dan fashion color.</p>
+                            <p style="font-weight: bold; font-size: 1.2rem;">Mulai Rp 250.000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://picsum.photos/seed/cream/400/250" class="card-img" alt="Treatment">
+                        <div class="card-body">
+                            <h3 class="card-title">Hair Treatment</h3>
+                            <p>Smoothing, Keratin, Hair Mask, dan Creambath Aromatherapy.</p>
+                            <p style="font-weight: bold; font-size: 1.2rem;">Mulai Rp 150.000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 4: GALERI (INTERACTIVE SLIDER) -->
+        <section id="galeri" class="page-section">
+            <h2 class="text-center mb-3">Galeri Hasil Karya</h2>
+            
+            <div class="slider-container" id="main-slider">
+                <div class="slide active"><img src="https://picsum.photos/seed/h1/1200/400" alt="Result 1"></div>
+                <div class="slide"><img src="https://picsum.photos/seed/h2/1200/400" alt="Result 2"></div>
+                <div class="slide"><img src="https://picsum.photos/seed/h3/1200/400" alt="Result 3"></div>
+                <div class="slide"><img src="https://picsum.photos/seed/h4/1200/400" alt="Result 4"></div>
+            </div>
+            <div class="text-center">
+                <button class="btn btn-outline" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+                <button class="btn btn-outline" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-3"><img src="https://picsum.photos/seed/g1/300/300" style="width:100%; border-radius:10px;"></div>
+                <div class="col-md-3"><img src="https://picsum.photos/seed/g2/300/300" style="width:100%; border-radius:10px;"></div>
+                <div class="col-md-3"><img src="https://picsum.photos/seed/g3/300/300" style="width:100%; border-radius:10px;"></div>
+                <div class="col-md-3"><img src="https://picsum.photos/seed/g4/300/300" style="width:100%; border-radius:10px;"></div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 5: BOOKING (FORM VALIDATION) -->
+        <section id="booking" class="page-section">
+            <h2 class="text-center mb-3">Booking Jadwal</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <form id="bookingForm" onsubmit="handleBooking(event)">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Nama Lengkap</label>
+                                            <input type="text" id="name" class="form-control" placeholder="Nama Anda">
+                                            <small id="nameError" style="color: var(--danger-color); display:none;">Nama wajib diisi</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">No. WhatsApp</label>
+                                            <input type="tel" id="phone" class="form-control" placeholder="0812...">
+                                            <small id="phoneError" style="color: var(--danger-color); display:none;">Nomor wajib diisi</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Tanggal</label>
+                                            <input type="date" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Layanan</label>
+                                            <select class="form-control">
+                                                <option>Haircut</option>
+                                                <option>Coloring</option>
+                                                <option>Smoothing</option>
+                                                <option>Creambath</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn" style="width: 100%;">Konfirmasi Booking</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 6: KATALOG (PRODUK) -->
+        <section id="katalog" class="page-section">
+            <h2 class="text-center mb-3">Katalog Produk Premium</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://picsum.photos/seed/shampoo/400/250" class="card-img" alt="Shampoo">
+                        <div class="card-body">
+                            <h3 class="card-title">Luxe Shampoo</h3>
+                            <p>Shampoo herbal untuk rambut berkilau.</p>
+                            <button class="btn btn-outline">Beli</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://picsum.photos/seed/vitamin/400/250" class="card-img" alt="Vitamin">
+                        <div class="card-body">
+                            <h3 class="card-title">Hair Vitamin</h3>
+                            <p>Vitamin rambut untuk mencegah rontok.</p>
+                            <button class="btn btn-outline">Beli</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://picsum.photos/seed/oil/400/250" class="card-img" alt="Hair Oil">
+                        <div class="card-body">
+                            <h3 class="card-title">Argan Oil</h3>
+                            <p>Minyak argan murni untuk ujung rambut kering.</p>
+                            <button class="btn btn-outline">Beli</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 7: PROMO -->
+        <section id="promo" class="page-section">
+            <h2 class="text-center mb-3">Promo Spesial</h2>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card" style="background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); color: #444;">
+                        <div class="card-body text-center">
+                            <h3>New Customer Promo</h3>
+                            <p>Dapatkan potongan 50% untuk Haircut pertama Anda!</p>
+                            <button class="btn btn-danger">Klaim Promo</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4>Paket Wedding</h4>
+                            <p>Diskon khusus paket makeup & hairdo akad nikah.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4>Bring a Friend</h4>
+                            <p>Smoothing gratis untuk teman Anda jika 2 orang booking.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 8: TESTIMONI -->
+        <section id="testimoni" class="page-section">
+            <h2 class="text-center mb-3">Kata Pelanggan Kami</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <p>"Suka banget sama hasil warnanya! Stylist-nya sabar dan ngerti banget maunya aku."</p>
+                            <hr>
+                            <strong>- Rina Mariani</strong>
+                            <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <p>"Tempatnya nyaman, adem, bersih. Creambath-nya bikin rileks banget."</p>
+                            <hr>
+                            <strong>- Sarah Amalia</strong>
+                            <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <p>"Smoothing disini rambut jadi lurus natural gak lepek. Worth it banget harganya!"</p>
+                            <hr>
+                            <strong>- Dinda Kirana</strong>
+                            <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star-half-alt text-warning"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 9: KONTAK -->
+        <section id="kontak" class="page-section">
+            <h2 class="text-center mb-3">Hubungi Kami</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <h3>Lokasi Salon</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Melati Indah No. 45, Jakarta Selatan</p>
+                    <p><i class="fas fa-phone"></i> +62 812 9876 5432</p>
+                    <p><i class="fas fa-envelope"></i> booking@luxehair.com</p>
+                    <br>
+                    <p><strong>Jam Operasional:</strong></p>
+                    <p>Senin - Jumat: 10.00 - 20.00 WIB</p>
+                    <p>Sabtu - Minggu: 09.00 - 21.00 WIB</p>
+                    <br>
+                    <h3>Social Media</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <form onsubmit="event.preventDefault(); alert('Pesan terkirim via WhatsApp!');">
+                        <div class="form-group">
+                            <label class="form-label">Pesan Tanya Jawab</label>
+                            <textarea class="form-control" rows="5" placeholder="Tanya ketersediaan jadwal atau harga..."></textarea>
+                        </div>
+                        <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> Kirim ke WA</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 10: FAQ (ACCORDION) -->
+        <section id="faq" class="page-section">
+            <h2 class="text-center mb-3">Tanya Jawab (FAQ)</h2>
+            
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    Apakah perlu booking sebelum datang?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    Sangat disarankan, terutama untuk weekend atau layanan coloring dan smoothing yang membutuhkan waktu lama, untuk menghindari antrean.
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    Apakah produk yang digunakan aman untuk ibu hamil?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    Sebagian besar produk kami aman, namun untuk pewarnaan kimia, kami sarankan berkonsultasi terlebih dahulu dengan dokter kandungan atau stylist kami.
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    Berapa lama proses Smoothing?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    Proses smoothing memakan waktu kurang lebih 3 hingga 4 jam tergantung panjang dan tebal rambut Anda.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2022 Beauty On Call Studio. Project Pemrograman Web 1.</p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">Created by Kelompok 2</p>
+        </div>
+    </footer>
+
+    <!-- Custom Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <i class="fas fa-calendar-check fa-4x" style="color: var(--success-color); margin-bottom: 20px;"></i>
+            <h3>Booking Berhasil!</h3>
+            <p>Terima kasih, jadwal Anda telah terkonfirmasi. Kami akan menghubungi via WhatsApp.</p>
+            <button class="btn mt-3" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // =========================================
+        // FITUR INTERAKTIF JAVASCRIPT (5 Fitur)
+        // =========================================
+
+        // 1. SPA Navigation Logic
+        function navigateTo(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-target') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            const navMenu = document.querySelector('.nav-menu');
+            navMenu.classList.remove('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-target');
+                navigateTo(targetId);
+            });
+        });
+
+        // 2. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // 3. Dark Mode Toggle
+        const themeBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const icon = themeBtn.querySelector('i');
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // 4. Image Slider Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            
+            currentSlide += direction;
+
+            if (currentSlide >= slides.length) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = slides.length - 1;
+            }
+
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(() => {
+            changeSlide(1);
+        }, 4000);
+
+        // 5. Form Validation & Modal Popup
+        function handleBooking(event) {
+            event.preventDefault();
+            
+            const nameInput = document.getElementById('name');
+            const phoneInput = document.getElementById('phone');
+            const nameError = document.getElementById('nameError');
+            const phoneError = document.getElementById('phoneError');
+            
+            let isValid = true;
+
+            if (nameInput.value.trim() === '') {
+                nameError.style.display = 'block';
+                nameInput.style.borderColor = 'var(--danger-color)';
+                isValid = false;
+            } else {
+                nameError.style.display = 'none';
+                nameInput.style.borderColor = '#ddd';
+            }
+
+            if (phoneInput.value.trim() === '') {
+                phoneError.style.display = 'block';
+                phoneInput.style.borderColor = 'var(--danger-color)';
+                isValid = false;
+            } else {
+                phoneError.style.display = 'none';
+                phoneInput.style.borderColor = '#ddd';
+            }
+
+            if (isValid) {
+                document.getElementById('successModal').style.display = 'flex';
+                document.getElementById('bookingForm').reset();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // 6. Accordion Logic
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            item.classList.toggle('active');
+            
+            const icon = header.querySelector('i');
+            if (item.classList.contains('active')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>

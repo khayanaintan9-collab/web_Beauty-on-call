@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri - Beauty On Call Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-pink" href="index.html">Beauty on Call</a>
+                <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto">
+                        <li><a href="index.html" class="nav-link active">Home</a></li>
+                        <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+                        <li><a href="pelayanan.html" class="nav-link">Layanan</a></li>
+                        <li><a href="galeri.html" class="nav-link">Galeri</a></li>
+                        <li><a href="booking.html" class="nav-link">Booking</a></li>
+                        <li><a href="katalog.html" class="nav-link">Produk</a></li>
+                        <li><a href="promo.html" class="nav-link">Promo</a></li>
+                        <li><a href="testimoni.html" class="nav-link">Testimoni</a></li>
+                        <li><a href="kontak.html" class="nav-link">Kontak</a></li>
+                        <li><a href="faq.html" class="nav-link">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        <h2 class="text-center mb-3">Galery Hasil Karya</h2>
+        <div class="slider-container" id="main-slider">
+            <div class="slide active"><img src="images/foto8.jpg" alt="Result 1"></div>
+            <div class="slide"><img src="images/foto 2.jpg" alt="Result 2"></div>
+            <div class="slide"><img src="images/foto4.jpg" alt="Result 3"></div>
+            <div class="slide"><img src="images/foto6.jpg" alt="Result 4"></div>
+        </div>
+        <div class="text-center">
+            <button class="btn btn-custom-outline" onclick="changeSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="btn btn-custom-outline" onclick="changeSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-3"><img src="https://i.pinimg.com/736x/94/60/6f/94606fadfaae82440f49ef287b969aaf.jpg" style="width:105%; border-radius:10px;"></div>
+            <div class="col-md-3"><img src="images/foto 1.jpg" style="width:85%; border-radius:10px;"></div>
+            <div class="col-md-3"><img src="https://i.pinimg.com/1200x/22/05/b2/2205b2a7ea69461130b3381a46175c27.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="col-md-3"><img src="https://i.pinimg.com/736x/9b/e7/ab/9be7ab0ccd895e692f249664b7823ded.jpg" style="width:130%; border-radius:10px;"></div>
+            <div class="col-md-3"><img src="https://i.pinimg.com/1200x/b1/06/6f/b1066fdeb5a6dfedf10235bacbf877d7.jpg" style="width:90%; border-radius:10px;"></div>
+            <div class="col-md-3"><img src="images/foto8.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="col-md-3"><img src="images/foto7.png" style="width:90%; border-radius:10px;"></div>
+        </div>
+    
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Beauty On Call Studio. Project Pemrograman Web 1.</p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">Created by Kelompok 2</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
